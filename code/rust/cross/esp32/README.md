@@ -137,7 +137,7 @@ Run with `cargo run --bin touchscreen_calibration`.
 ### UART Communication over an Adapter
 You can perform UART communication using pins other than TX and RX. This would allow you to keep `espflash`'s RTT monitor open while running the program. However, it requires a separate UART-to-USB adapter, such as the [ESP-Prog-2](https://docs.espressif.com/projects/esp-dev-kits/en/latest/other/esp-prog-2/user_guide.html#).
 
-The `spincoater_with_pc`, `touchscreen_test` and `touchscreen_calibration` programs have support for using pins **23** and **22** for TX and RX instead. You can run them with `cargo run --bin <program name> -F uart_over_adapter`.
+The `spincoater_with_pc` program has support for using pins **23** and **22** for TX and RX instead. You can run it with `cargo run --bin spincoater_with_pc -F uart_over_adapter`.
 
 ### ESC Workaround
 We are currently using pin **15** in every program as a constant high output due to a hardware issue.
