@@ -107,6 +107,10 @@ as5600 = { git = "https://github.com/barafael/as5600-rs.git", features = [
 unsafe_code = "forbid"
 
 [lints.clippy]
+# Arithmetic errors are far too easy to make with small integers.
+# If you want to do arithmetic, you need to write
+# `#[allow(clippy::arithmetic_side_effects, reason = _)]`
+# and add a reason to explain why no arithmetic side effects will occur.
 arithmetic_side_effects = "deny"
 pedantic = { level = "warn", priority = -1 }
 unwrap_used = "deny"
