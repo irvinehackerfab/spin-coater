@@ -3,12 +3,12 @@
 
   outputs = {self, ...} @ args: let
     inputs = (import ./.tack) {overrides = args.tackOverrides or {};};
-    overlays = [(import inputs.rust-overlay)];
   in
     inputs.flake-utils.lib.eachDefaultSystem (
       system: let
         pkgs = import inputs.nixpkgs {
-          inherit system overlays;
+          inherit system;
+          overlays = [(import inputs.rust-overlay)];
         };
         custom-rust-bin = pkgs.rust-bin.stable."1.100.0".default.override {
           extensions = [

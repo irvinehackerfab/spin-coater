@@ -5,7 +5,10 @@
     inputs = (import ./.tack) {overrides = args.tackOverrides or {};};
   in
     inputs.flake-parts.lib.mkFlake {inherit inputs;} ({...}: {
-      systems = ["x86_64-linux"];
+      # These are the systems for which Espressif provides prebuilt tools.
+      # If you need this flake to work on a different system,
+      # you'll have to change the package definitions to build from source.
+      systems = ["x86_64-linux" "aarch64-linux" "aarch64-darwin"];
       perSystem = {
         config,
         pkgs,
