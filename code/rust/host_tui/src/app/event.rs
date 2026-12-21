@@ -131,7 +131,7 @@ pub fn spawn_rx_thread(
         .map(|_| {})
 }
 
-/// Spawns the thread that sends for [`HostMessage`]s.
+/// Spawns the thread that sends [`HostMessage`]s.
 ///
 /// # Errors
 /// Returns an error if the thread fails to spawn.
