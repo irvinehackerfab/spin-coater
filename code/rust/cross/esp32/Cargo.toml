@@ -1,0 +1,131 @@
+[workspace]
+[package]
+name = "esp32"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+license = "MIT"
+publish = false
+
+[features]
+uart_over_adapter = []
+
+[lib]
+bench = false
+test = false
+
+[[bin]]
+name = "pin_usage_checker"
+bench = false
+test = false
+
+[[bin]]
+name = "pwm"
+bench = false
+test = false
+
+[[bin]]
+name = "potentiometer_test"
+bench = false
+test = false
+
+[[bin]]
+name = "spincoater_with_pc"
+bench = false
+test = false
+
+[[bin]]
+name = "touchscreen_test"
+bench = false
+test = false
+
+[[bin]]
+name = "touchscreen_calibration"
+bench = false
+test = false
+
+[dependencies]
+defmt = "1.2.0"
+esp-alloc = { version = "0.12.0", features = ["defmt", "esp32"] }
+esp-backtrace = { version = "0.21.0", features = [
+    "defmt",
+    "esp32",
+    "panic-handler",
+] }
+esp-bootloader-esp-idf = { version = "0.7.0", features = ["defmt", "esp32"] }
+# Note: Things will break if you remove the tilde.
+esp-hal = { version = "~1.3.0", features = [
+    "defmt",
+    "esp32",
+    "unstable",
+    "embassy-time-05",
+] }
+esp-log = { version = "0.1.0", features = ["defmt", "esp32"] }
+esp-rtos = { version = "0.5.0", features = [
+    "defmt",
+    "embassy",
+    "esp-alloc",
+    "esp32",
+] }
+esp-sync = { version = "0.4.0", features = ["defmt", "esp32"] }
+
+embedded-io = { version = "0.7.1", features = ["defmt"] }
+embedded-io-async = { version = "0.7.0", features = ["defmt"] }
+
+embassy-executor = { version = "0.10.0", features = ["defmt"] }
+embassy-futures = { version = "0.1.2", features = ["defmt"] }
+embassy-sync = { version = "0.9.0", features = ["defmt"] }
+embassy-time = { version = "0.5.2", features = ["defmt"] }
+
+heapless = { version = "0.9.4", features = ["defmt"] }
+postcard = { version = "1.2.0", features = ["defmt", "experimental-derive"] }
+serde = { version = "1.0.230", default-features = false, features = ["derive"] }
+static_cell = "2.1.1"
+
+libspincoater = { path = "../../libspincoater" }
+xpt2046-rs = { git = "https://codeberg.org/KingRocco21/xpt2046-rs.git", features = [
+    "defmt",
+] }
+
+embedded-graphics = { version = "0.8.2", features = ["defmt"] }
+embedded-hal = { version = "1.0.0", features = ["defmt-03"] }
+embedded-hal-bus = { version = "0.3.0", features = ["defmt-03"] }
+mipidsi = { version = "0.10.0", features = ["defmt"] }
+mousefood = { version = "0.5.3", default-features = false, features = [
+    "fonts",
+] }
+ratatui = { version = "0.30.2", default-features = false, features = [
+    "all-widgets",
+] }
+
+as5600 = { git = "https://github.com/barafael/as5600-rs.git", features = [
+    "defmt",
+    "async",
+] }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+# Arithmetic errors are far too easy to make with small integers.
+# If you want to do arithmetic, you need to write
+# `#[allow(clippy::arithmetic_side_effects, reason = _)]`
+# and add a reason to explain why no arithmetic side effects will occur.
+arithmetic_side_effects = "deny"
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "deny"
+
+# For fine tuning these settings, please refer to https://doc.rust-lang.org/cargo/reference/profiles.html
+[profile.dev]
+# The default debug profile is too slow and too big for resource-constrained devices.
+# Always build with some optimizations enabled.
+opt-level = "s"
+
+# Prevent chip lockup
+# https://docs.espressif.com/projects/rust/esp-hal/1.3.0/esp32/esp_hal/index.html#optimization-level
+[profile.dev.package.esp-hal]
+opt-level = 2
+
+[profile.release]
+lto = "fat"
+codegen-units = 1 # LLVM can perform better optimizations using a single thread
